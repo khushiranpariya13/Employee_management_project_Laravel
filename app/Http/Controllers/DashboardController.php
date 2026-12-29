@@ -1,0 +1,3 @@
+<?php
+namespace App\Http\Controllers; use App\Models\{Employee,Department,Attendance,Leave};
+class DashboardController extends Controller { public function index(){ $stats=['employees'=>Employee::count(),'active'=>Employee::where('status','Active')->count(),'departments'=>Department::count(),'present'=>Attendance::whereDate('attendance_date',today())->whereIn('status',['Present','Work From Home'])->count(),'pending'=>Leave::where('status','Pending')->count()]; $recentEmployees=Employee::with('department')->latest()->take(5)->get(); $recentLeaves=Leave::with('employee')->latest()->take(5)->get(); return view('dashboard',compact('stats','recentEmployees','recentLeaves')); } }

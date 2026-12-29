@@ -1,0 +1,38 @@
+EMPLOYEE_MANAGEMENT - FULL HR SYSTEM SETUP
+==========================================
+1. Backup your old C:\laragon\www\employee_management folder.
+2. Extract this ZIP. The extracted folder name must be employee_management.
+3. Put it at C:\laragon\www\employee_management and open it in VS Code.
+4. Start Apache and MySQL in Laragon.
+5. Open http://localhost/phpmyadmin and create database employee_management.
+6. Open VS Code terminal in this folder and run these commands one at a time:
+
+   composer install
+   copy .env.example .env
+   php artisan key:generate
+
+7. Open .env and set APP_NAME=employee_management, APP_ENV=local, APP_DEBUG=true.
+   Set DB_CONNECTION=mysql, DB_HOST=127.0.0.1, DB_PORT=3306,
+   DB_DATABASE=employee_management, DB_USERNAME=root, DB_PASSWORD= (blank for default Laragon).
+   If MySQL has a password, put it in DB_PASSWORD.
+
+8. Run:
+   php artisan config:clear
+   php artisan migrate
+   php artisan route:list
+   php artisan serve
+
+9. Open http://127.0.0.1:8000 and register your admin login.
+10. Login, then use Dashboard > Employees / Departments / Attendance / Leaves.
+
+FUNCTIONS INCLUDED
+- Employee management: Create, read, update, delete, search and department filter.
+- Department management: Create, edit, delete and employee count.
+- Attendance: Mark daily Present / Absent / Half Day / Work From Home, check-in/out and notes.
+- Leave management: Create leave requests, approve, reject and delete.
+- Dashboard: Live counts for employees, active employees, departments, today's attendance and pending leaves.
+
+IMPORTANT: Do not run php artisan migrate:fresh unless you are willing to delete all database tables and data.
+If migrate says Nothing to migrate, use php artisan migrate:status and confirm departments,
+employees, attendances and leaves are marked Ran. This is a basic authenticated HR system;
+roles, payroll, exports and employee self-service login are not included yet.

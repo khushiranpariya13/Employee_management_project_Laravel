@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('attendances', function(Blueprint $t){$t->id();$t->foreignId('employee_id')->constrained()->cascadeOnDelete();$t->date('attendance_date');$t->enum('status',['Present','Absent','Half Day','Work From Home'])->default('Present');$t->time('check_in')->nullable();$t->time('check_out')->nullable();$t->text('notes')->nullable();$t->timestamps();$t->unique(['employee_id','attendance_date']);});} public function down(): void {Schema::dropIfExists('attendances');} };
